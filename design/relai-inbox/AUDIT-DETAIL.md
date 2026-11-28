@@ -2,6 +2,25 @@
 
 Date : 2026-10-07. Périmètre : la page qui s'ouvre depuis l'Inbox (barre du haut, en-tête, onglets, conversation, zone de réponse, panneau Details) et la navigation autour (retour, précédent/suivant, liste, raccourcis).
 
+## Mise à jour — 2026-10-08
+
+Le gabarit de réception remplace les onglets centraux et le panneau ouvert par défaut décrits dans l’audit historique ci-dessous.
+
+| Avant | Après | Pourquoi |
+|---|---|---|
+| Dernière réponse seule, prompt dans les messages repliés dessous | Dernier prompt puis réponse ; historique au-dessus | Relier la demande au résultat et conserver l’ordre des échanges. |
+| Conversation / Changes / Checks / Activity dans le lecteur | Conversation permanente ; inspecteur Result / Activity / Context à la demande | Alléger la lecture tout en donnant accès aux preuves et à la provenance. |
+| Panneau automatiquement visible sur grand écran | Fermé à l’entrée ; panneau desktop, fenêtre modale sur petit écran | Garder un espace de lecture prévisible. |
+| Un jeu de fichiers/tests par session | Sélection d’une réponse avec son propre snapshot | Éviter d’appliquer les preuves récentes aux messages anciens. |
+| Détails mobiles affichés mais parfois encore `inert` | Fenêtre interactive avec maintien du focus et fermeture par Échap | Rendre les détails utilisables au clavier et restaurer le point de départ. |
+| Diff de navigation utilisé pour tous les fichiers | Aperçu connu ou contenu indisponible explicite | Distinguer les données présentes des informations manquantes. |
+
+Les points historiques A et B sont traités : deux snapshots distincts sont simulés dans navigation, et le fil est chronologique. Le sélecteur porte sur les réponses individuelles ; aucune vue cumulative sans attribution n’est ajoutée. Les points C (navigation mobile), D (dates complètes) et E (ressenti du mouvement) restent ouverts. Aucun backend n’est connecté.
+
+Vérification locale : `make check`, 19 sessions dans Chromium, huit largeurs (320–1600 px), thèmes, focus, fenêtres imbriquées, défilement, rechargement, notes et arrivée simulée. Voir [le journal UI](CHANGELOG-UI.md).
+
+## Audit historique — 2026-10-07
+
 ## Méthode
 
 - Lecture du code (`renderReader`, `contextHTML`, `readerContent`, `changeSession`, gestionnaires clavier).

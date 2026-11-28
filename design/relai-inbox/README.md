@@ -5,17 +5,20 @@ Première version interactive, autonome : ouvrir [`index.html`](../../index.html
 Pour servir la maquette depuis la racine du dépôt :
 
 ```bash
-python3 -m http.server 4180 --bind 127.0.0.1
+make serve
 ```
 
-Ouvrir ensuite http://localhost:4180.
+Ouvrir ensuite http://127.0.0.1:4173.
+
+Les règles de référence sont dans [UI guidelines](../../docs/ui-guidelines.md) ; l’inventaire étendu des 37 cas est dans [use cases](../../docs/use-cases.md).
 
 ## Parcours
 
 - Navigation Gmail : Inbox, Needs attention, Starred, Snoozed, Handled, All sessions ; projets et agents.
 - Recherche dans les titres, messages, projets, branches et machines ; filtres par agent, statut, machine et lecture.
 - Une session ouvre son fil de messages utilisateur et agent, avec commandes et sorties repliables. Aucun Reply ou Compose.
-- Détail Conversation / Changes / Checks / Activity (audit : [AUDIT-DETAIL.md](AUDIT-DETAIL.md)) et panneau Details : machine, dossier, dépôt, worktree, branche, commits, PR, modèle, ressources, permissions, skills et identité.
+- Gabarit commun : dernier prompt puis réponse, historique replié au-dessus et mises à jour intermédiaires repliables. Les messages originaux et sorties restent accessibles.
+- Inspecteur fermé à l’entrée : Result pour la réponse sélectionnée, Activity pour la session, Context pour la machine, Git, ressources, permissions, identité et note privée. Panneau à partir de 1200 px ; fenêtre modale sur les écrans plus petits.
 - Étoiles, lu/non lu, traitement, report, sélection multiple, annulation, notes privées et export Markdown du fil.
 - Aperçus Git, PR, diff et relations entre conversations. Ces aperçus sont simulés.
 - Thèmes clair et sombre, densité compacte, adaptation mobile et raccourcis `/`, J/K, S, E, T, I et Échap.
@@ -47,11 +50,17 @@ Ouvrir ensuite http://localhost:4180.
 | Historique terminé et PR fusionnée | Improve empty states |
 | Historique disponible, exécutable absent | Inspect the old API integration |
 
+## Scénario : plusieurs réponses dans un même fil
+
+Ouvrir « Simplify inbox navigation ». Déplier l’historique au-dessus du dernier échange, puis ouvrir les fichiers de la réponse de 10:32 : un fichier et huit checks à `72b6e10`. La réponse de 10:42 conserve trois fichiers, 24 checks et le contrôle de types à `c4a92d1`. Le sélecteur Result permet de comparer ces snapshots. Une mise à jour sans preuves ne récupère pas celles d’une réponse ultérieure.
+
+Le bouton Agent sources → Simulate a new response ajoute une réponse au fil « Review session discovery », conserve ses messages précédents et le remonte comme non lu.
+
 ## Persistance et limites
 
 Les décisions de lecture/classement, étoiles, notes, thèmes, densité et réponse simulée sont conservés dans `localStorage`, sous la clé `relai-inbox-v1`. Preferences → Reset restaure les données fictives. Si le navigateur bloque le stockage, les changements restent dans l’onglet.
 
-Le report enregistre un choix ; il ne déclenche aucun rappel en arrière-plan. Le bouton terminal n’ouvre aucun terminal intégré : il indique le terminal local qui s’ouvrirait et copie la commande de reprise. Aucun processus d’agent, commande Git, migration, connexion serveur ou appel GitHub n’est lancé. Ce fichier explore le produit ; il ne remplace pas l’application React.
+Le report enregistre un choix ; il ne déclenche aucun rappel en arrière-plan. Le bouton terminal n’ouvre aucun terminal intégré : il indique le terminal local qui s’ouvrirait et copie la commande de reprise. Aucun processus d’agent, commande Git, migration, connexion serveur ou appel GitHub n’est lancé. Ce fichier explore le produit ; il ne constitue pas encore l’application de production.
 
 ## Origine et licences
 

@@ -1,27 +1,28 @@
-# Continue the new Relai inbox
+# Continue Relai development
 
-Updated 6 October 2026. Working branch: `feat/relai-agent-inbox`.
+Updated 8 October 2026. Working branch: `feat/relai-agent-inbox`.
 
-Read [README](../../README.md), [product direction](../product-direction.md), [glossary](../../CONTEXT.md) and [prototype guide](../../design/relai-inbox/README.md).
+Start with the [documentation index](../README.md), [product direction](../product-direction.md), [glossary](../../CONTEXT.md), [UI rules](../ui-guidelines.md), [use cases](../use-cases.md) and [ADR register](../adr/README.md).
 
-The current interface is [index.html](../../index.html), a standalone editable HTML file. Use `make serve` to open it at http://127.0.0.1:4173 and `make check` for structural and optional JavaScript syntax checks. No production backend or native connector exists.
+## What exists
 
-## Product decisions to preserve
+[index.html](../../index.html) is the editable standalone UI reference. Use `make serve` at http://127.0.0.1:4173 and `make check` for the prototype and documentation. It contains 19 synthetic sessions, two navigation snapshots, details on demand, chronological exchanges and local review decisions.
 
-- Receive and manage the work produced by agents in their native tools.
-- One thread per native session, native chat title and separate stable identity.
-- Show messages sent by the user from the native tool and the agent's responses.
-- No Reply or Compose action in this version.
-- Context for machine, repository, worktree, branch, response commit, PR and recorded checks.
-- Execution status separate from user review disposition and read state.
-- Local and server sources, with integrations based on actual per-tool capabilities.
-- Gmail-inspired navigation, Codex blue, Claude orange, Pi purple, OpenCode grey, light/dark themes and responsive layouts.
+There is no native connector, Rust package or production storage yet. Commands, PRs, Git, resources and checks are illustrative. Browser storage is prototype persistence; snoozing schedules no background work.
 
-The 19 scenarios, Git and PR illustrations and metrics are synthetic. The terminal button only simulates the hand-off to the user's own terminal. Do not describe them as native integrations or real project validation. Browser storage is not production persistence.
+## Rules to preserve
 
-## Continue with the user
+- One thread per native session; stable identity distinct from mutable title.
+- Latest prompt and response chronological, earlier exchanges above and intermediate updates expandable.
+- Result covers the selected response; Activity the session; Context the environment. Details are closed on entry.
+- Execution, review disposition, read state, stars and verification remain independent.
+- Missing data stays missing. History is not evidence of a live source. Shared workspace changes are not automatically attributed to one agent.
+- Work continues in the native tool; no Reply or Compose or embedded terminal in this scope.
+- Source/session/result alerts follow their scope and do not repeat under every message.
+- Core Rust, launched locally by command, browser interface. Frontend, storage and transport remain open.
 
-Refine the inbox use cases and missing review behavior before choosing a production architecture. Record decisions in the product document and UI changes in [CHANGELOG-UI.md](../../design/relai-inbox/CHANGELOG-UI.md).
+## Next
 
+Use the [implementation plan](../implementation-plan.md) for the first local slice. Decide the first adapter and its capabilities before real imports/actions. Record production evidence separately from synthetic UI checks.
 
-The working tree contains the current inbox prototype, product documentation, licenses and repository tooling.
+Read [integration preparation](../integration.md) before publication: main was emptied at 53c1887; an ordinary merge can lose licences and other unchanged files. Local-only instructions still apply. No commit or push was made in this preparation.

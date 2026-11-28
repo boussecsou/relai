@@ -1,5 +1,25 @@
 # Journal UI — Relai inbox
 
+## 2026-10-08 — Ouverture des détails
+
+- L’icône des détails représente désormais un panneau latéral à droite, en cohérence avec sa destination.
+- À la souris ou au toucher : ouverture desktop en 300 ms avec glissement et fondu ; fenêtre mobile/tablette en 280 ms avec une légère montée, et fond assombri progressif.
+- Le clavier et la préférence de réduction des animations gardent une ouverture immédiate. Changer de section ne relance pas l’animation.
+- Aucun ajout de dépendance ; modifications locales.
+
+## 2026-10-08 — Gabarit de réception et inspecteur
+
+- Un même gabarit pour les 19 sessions : identité compacte avec branche, dernier prompt et réponse dans l’ordre chronologique, historique au-dessus, mises à jour intermédiaires et commandes repliables.
+- La conversation reste centrale. Result / Activity / Context passent dans un inspecteur fermé à l’entrée, sans reprendre l’ancienne préférence d’ouverture.
+- Les liens de fichiers et checks ouvrent la réponse concernée. Deux snapshots distincts dans la session navigation ; les preuves manquantes restent indisponibles. Les diffs absents et compteurs de lignes ne sont plus inventés.
+- Le panneau à droite mesure 360 px à partir de 1200 px. En dessous : fenêtre modale, plein écran sur mobile, Échap ferme les détails avant le lecteur et restaure le focus.
+- L’ouverture et la fermeture de l’inspecteur conservent l’historique et le défilement de la conversation. Une nouvelle réponse simulée est ajoutée au fil existant.
+- Les bandeaux restent réservés aux approbations, décisions, erreurs, conflits, interruptions, sources hors ligne et vérifications périmées. La poursuite du travail se fait dans le terminal.
+
+### Vérification
+
+« make check » passe (HTML, assets, syntaxe JavaScript et liens Markdown). Chromium : 19 scénarios, huit largeurs de 320 à 1600 px, thèmes clair/sombre, focus et Échap, fenêtre imbriquée, conservation du défilement/historique, notes, sélection de snapshots et réponse simulée après rechargement. Aucun débordement horizontal ni erreur JavaScript observé. Captures locales dans `screens/receipt-*.png` ; ce dossier est ignoré par Git.
+
 ## 2026-10-07 — Audit de la page de détail
 
 - Audit complet dans [AUDIT-DETAIL.md](AUDIT-DETAIL.md) : 15 constats corrigés, 5 points ouverts.

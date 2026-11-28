@@ -1,6 +1,6 @@
 # Relai: current product direction
 
-Updated 6 October 2026. This document records the current product scope and open decisions.
+Updated 8 October 2026. This document records the current product scope and open decisions.
 
 ## Vision and objectives
 
@@ -48,29 +48,25 @@ Show context when available, without inventing missing values:
 
 A disconnected source has an unknown current execution state even when its transcript remains readable. Changes in a shared checkout must not automatically be attributed to one agent. Reported resource estimates are not billing totals.
 
-## Scope of the detail tabs
+## Receipt template and detail scope
 
-Every tab of the thread reader states what it covers, so a reader never has to guess whether a list describes the last response or the whole session.
+The conversation is the permanent reading surface. Each session uses the same template: compact identity and execution state, warnings when intervention is needed, earlier exchanges collapsed above, then the latest prompt and response in chronological order. Intermediate updates and commands can be expanded. Original message text remains available.
 
-| Tab | Scope | Content |
+The inspector is closed when entering a session. A response’s file or verification link opens the corresponding result; the toolbar opens session context. Desktop uses a side panel; smaller screens use a modal with Escape and focus restoration.
+
+| Inspector section | Scope | Content |
 |---|---|---|
-| Conversation | Whole thread | All messages. The latest response is shown first and earlier messages stay collapsed below it, in chronological order. A banner states what the latest response needs from the user. |
-| Changes | Latest response snapshot (switchable to whole session) | Files changed since the previous response, the response commit, deliverables and the linked PR. |
-| Checks | Latest response snapshot (switchable to whole session) | Recorded commands and outcomes, tied to the commit they ran on. Marked stale when the branch has moved on. |
-| Activity | Whole thread | Execution events in order: session opened, prompt accepted, compaction, queued follow-ups, current state. |
+| Result | Selected response snapshot | Changed files, deliverables, recorded checks and linked PR. A selector switches between responses. |
+| Activity | Whole session | Execution events, queued work and receipt information. |
+| Context | Session and current workspace | Machine, Git branch/worktree, commits, source access, resources, permissions, identity and private notes. |
 
-Rules:
+Files and checks belong to a response, with their own commit. A later result must not fill gaps in an older update. Shared-folder changes are not automatically attributed to an agent. Older checks remain associated with their original snapshot when the branch moves.
 
-- The default for Changes and Checks is the latest response, because that is the result the user decides on. The switch to the whole session shows the cumulative view, with each earlier response keeping its own commit.
-- Tab labels carry the scope when it is not obvious, for example "Changes · latest response" or "Checks · c4a92d1". The Checks dot reflects the same snapshot.
-- Changes in a shared checkout are not attributed to one agent unless the source reports them. Checks are never inferred from the agent's own claims.
-- Data is attached to a response, not to the session. A session with several responses has several snapshots.
-
-The prototype does not implement this yet: its changed files and checks are one fixture per session, and the Changes text says "this response" without a switch.
+The prototype demonstrates two distinct result snapshots in the navigation session: eight project-filter checks at `72b6e10`, then 24 navigation checks and type checking at `c4a92d1`. Other historical updates deliberately show unavailable result details. All evidence is synthetic.
 
 ## Open architecture and behavior decisions
 
-The architecture must support collection and review of native sessions from local and server sources. The production stack, deployment model and storage remain to be selected.
+The architecture must support collection and review of native sessions from local and server sources. The core will use Rust, with a local command serving an interface in the browser. This is an explicit user constraint. TypeScript is a tentative frontend direction; framework, Rust libraries, storage, event transport and remote collection topology remain open. Rust does not imply a decision to use REST.
 
 Resolve how sources are connected, which events represent a new result, how histories are imported and reconciled, how stable identities and duplicate events are handled, and how local and remote data are stored and accessed. Native terminal access must declare capabilities per tool and environment.
 
@@ -80,4 +76,4 @@ Also define what happens when a new response arrives in a handled or snoozed thr
 
 [index.html](../index.html) is a self-contained interactive prototype with 19 synthetic sessions. It demonstrates navigation, review management, conversations and context. Native connectors, live terminal access, GitHub actions, background reminders and production persistence have not been implemented.
 
-See the [scenario guide](../design/relai-inbox/README.md) and [UI journal](../design/relai-inbox/CHANGELOG-UI.md). Use this document and the latest user decisions as the current product reference.
+See the [documentation index](README.md), [UI guidelines](ui-guidelines.md), [37 use cases](use-cases.md), [decision register](adr/README.md) and [implementation plan](implementation-plan.md). Historical observations remain in the [UI journal](../design/relai-inbox/CHANGELOG-UI.md). Use this document and the latest user decisions as the current product reference.

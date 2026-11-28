@@ -59,12 +59,18 @@ Git, diff and PR views are illustrations. The terminal button opens nothing in t
 ## Project documentation
 
 - [Product vision, objectives and open decisions](docs/product-direction.md)
-- [Current context and glossary](CONTEXT.md)
+- [Documentation index](docs/README.md)
+- [Domain glossary](CONTEXT.md)
+- [UI rules, alert scopes and interactions](docs/ui-guidelines.md)
+- [All 37 use cases and prototype coverage](docs/use-cases.md)
+- [Decision register](docs/adr/README.md)
+- [First implementation slice](docs/implementation-plan.md)
+- [Preparing the new baseline for main](docs/integration.md)
 - [Guide for continuing development](docs/context/RESUME.md)
 - [Prototype interactions and all demo scenarios](design/relai-inbox/README.md)
 - [UI change journal](design/relai-inbox/CHANGELOG-UI.md)
 
-The architecture for local and server sources remains to be designed.
+The core will use Rust, launched locally by a command with an interface in the browser. Frontend framework, storage, event transport and native connectors remain to be selected. The repository contains the prototype and handoff documents, with no production Rust package yet.
 
 ## Development
 

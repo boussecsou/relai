@@ -13,7 +13,10 @@ SKIP = ("http://", "https://", "mailto:", "#", "/workspace/")
 root = Path(subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip())
 files = [
     f
-    for f in subprocess.check_output(["git", "ls-files", "*.md"], cwd=root, text=True).split()
+    for f in subprocess.check_output(
+        ["git", "ls-files", "--cached", "--others", "--exclude-standard", "*.md"],
+        cwd=root, text=True,
+    ).split()
     if not f.startswith(IGNORED)
 ]
 
